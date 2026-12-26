@@ -1,1108 +1,1956 @@
-<!-- hello! - Aaron Trusty, With Bad DEVELOPMENT -->
-<!-- WCA School Hub - Wisconsin Connections Academy -->
+<!-- Made and Edited by Aaron Trusty -->
+<!-- Operated by: With Bad DEVELOPMENT -->
+<!-- Use of this code without authorization may cause legal issues -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WCA School Hub | Wisconsin Connections Academy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WCA School Hub | Wisconsin Connections Academy</title>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --red: #a51d2d;
+    --red-dark: #861725;
+    --navy: #182b43;
+    --text: #292929;
+    --muted: #666;
+    --border: #dedede;
+    --light: #f4f4f4;
+    --white: #fff;
+    --radius: 8px;
+    --max-width: 1160px;
+}
 
-  <style>
-    :root {
-      --wca-red: #d9381e;
-      --wca-red-hover: #b82a13;
-      --wca-red-light: #fdf2f0;
-      --wca-gold: #f59e0b;
-      --wca-purple: #581c87;
-      --btn-pink: #e91e63;
-      --btn-teal: #00bcd4;
-      --btn-yellow: #ffb300;
-      --dark: #0f172a;
-      --dark-muted: #64748b;
-      --light-bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --radius: 12px;
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: #f1f2f3;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    border-bottom: 4px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,.06);
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 12px 22px;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--navy);
+    min-width: 0;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    color: #666;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+nav a,
+nav button {
+    color: #333;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    position: relative;
+    transition: color .2s, background .2s;
+}
+
+nav a::after,
+nav button::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s ease;
+}
+
+nav a:hover,
+nav button:hover {
+    color: var(--red);
+}
+
+nav a:hover::after,
+nav button:hover::after {
+    transform: scaleX(1);
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--border);
+    background: white;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 25px auto;
+    padding: 0 22px;
+}
+
+.page {
+    display: none;
+    animation: pageIn .3s ease both;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-heading {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 25px;
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.page-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.welcome {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--red);
+    border-radius: var(--radius);
+    padding: 25px 28px;
+    margin-bottom: 20px;
+    animation: gentleSway 7s ease-in-out infinite;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    color: var(--navy);
+    margin: 0 0 7px;
+    font-weight: 600;
+}
+
+.welcome p {
+    margin: 0;
+    max-width: 750px;
+    color: #555;
+}
+
+.welcome-label {
+    color: var(--red);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.panel-header h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.panel-body {
+    padding: 17px;
+}
+
+.panel-link {
+    color: var(--red);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.panel-link:hover {
+    text-decoration: underline;
+}
+
+.announcement {
+    padding: 13px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.announcement:first-child {
+    padding-top: 0;
+}
+
+.announcement:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.announcement h3 {
+    font-size: 14px;
+    margin: 0 0 4px;
+    color: #292929;
+}
+
+.announcement p {
+    color: #555;
+    font-size: 13px;
+    margin: 0;
+}
+
+.announcement-date {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.quick-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e8e8;
+    color: inherit;
+    text-decoration: none;
+    transition: padding-left .2s, background .2s;
+}
+
+.quick-link:first-child {
+    padding-top: 0;
+}
+
+.quick-link:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.quick-link:hover {
+    padding-left: 5px;
+}
+
+.quick-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: #f4e9eb;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    font-size: 15px;
+    transition: transform .25s ease;
+}
+
+.quick-link:hover .quick-icon {
+    transform: rotate(-5deg) scale(1.06);
+}
+
+.quick-link strong {
+    display: block;
+    font-size: 13px;
+    color: var(--navy);
+}
+
+.quick-link small {
+    display: block;
+    color: #777;
+    font-size: 11px;
+}
+
+.clock-box {
+    background: var(--navy);
+    color: white;
+    padding: 17px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    animation: gentleSway 8s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.clock-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    opacity: .75;
+}
+
+#clock {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+#clock-date {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid var(--red);
+    border-radius: 5px;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.btn:hover {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--red);
+}
+
+.btn-secondary:hover {
+    background: #f8eeee;
+    color: var(--red-dark);
+}
+
+.btn-small {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.directory-tools {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+.search-input:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 2px rgba(165,29,45,.1);
+}
+
+.filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.filter-btn {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    color: #444;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+}
+
+.staff-count {
+    color: #777;
+    font-size: 12px;
+    margin: 0 0 10px;
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.staff-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    animation: cardIn .25s ease both;
+}
+
+.staff-card:hover {
+    border-color: #bd8b91;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+    transform: translateY(-2px);
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.staff-card h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 0 0 2px;
+}
+
+.staff-role {
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.staff-category {
+    display: inline-block;
+    background: #f2f2f2;
+    border-radius: 4px;
+    color: #555;
+    font-size: 10px;
+    padding: 3px 7px;
+    margin-bottom: 9px;
+}
+
+.staff-email {
+    display: block;
+    color: var(--red);
+    font-size: 12px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.staff-email:hover {
+    text-decoration: underline;
+}
+
+.no-results {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    grid-column: 1 / -1;
+}
+
+.kindness-frame {
+    width: 100%;
+    height: 720px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+}
+
+.kindness-intro {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.form-note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0,0,0,.55);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal.show {
+    display: flex;
+    animation: modalFade .2s ease;
+}
+
+@keyframes modalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 9px;
+    width: 100%;
+    max-width: 470px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-top: 4px solid var(--red);
+    padding: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    animation: modalSlide .22s ease;
+}
+
+@keyframes modalSlide {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 17px;
+}
+
+.modal-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.close-modal {
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.admin-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 10px;
+    background: white;
+}
+
+.admin-item h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.admin-item p {
+    margin: 4px 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.approve-btn {
+    background: #27683d;
+    border: 1px solid #27683d;
+}
+
+.approve-btn:hover {
+    background: #1d512f;
+}
+
+.reject-btn {
+    background: #a51d2d;
+    border: 1px solid #a51d2d;
+}
+
+.status-message {
+    display: none;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.status-message.show {
+    display: block;
+    animation: pageIn .2s ease;
+}
+
+.status-message.success {
+    background: #edf6ef;
+    border-color: #b8d6be;
+    color: #245a32;
+}
+
+.status-message.error {
+    background: #fbefef;
+    border-color: #e4bfc3;
+    color: #8a202b;
+}
+
+.settings-content {
+    max-width: 430px;
+}
+
+.settings-section {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-section:last-of-type {
+    border-bottom: none;
+}
+
+.settings-section h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin: 0 0 3px;
+}
+
+.settings-section p {
+    color: #777;
+    font-size: 12px;
+    margin: 0 0 12px;
+}
+
+.setting-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+.setting-option strong,
+.setting-option small {
+    display: block;
+}
+
+.setting-option strong {
+    font-size: 13px;
+}
+
+.setting-option small {
+    font-size: 11px;
+    color: #777;
+    margin-top: 3px;
+}
+
+.setting-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--red);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.color-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 13px;
+}
+
+.color-choice {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #ccc;
+    background: var(--choice);
+    cursor: pointer;
+    transition: transform .2s, outline-color .2s;
+}
+
+.color-choice:hover {
+    transform: scale(1.13);
+}
+
+.color-choice.selected {
+    outline: 2px solid var(--navy);
+}
+
+.custom-color-label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+#customColor {
+    width: 55px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px;
+    cursor: pointer;
+    background: white;
+}
+
+.settings-note {
+    font-size: 11px;
+    color: #888;
+    margin: 15px 0 0;
+}
+
+@keyframes gentleSway {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-3px) rotate(.25deg);
+    }
+}
+
+footer {
+    background: var(--navy);
+    color: #e6e9ed;
+    margin-top: 45px;
+}
+
+.footer-inner {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 30px 22px 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 23px;
+}
+
+footer h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+    color: white;
+}
+
+footer p {
+    color: #c5ccd4;
+    font-size: 12px;
+    margin: 0;
+}
+
+footer a {
+    color: #e6e9ed;
+    text-decoration: none;
+    display: block;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #aeb8c4;
+    font-size: 11px;
+}
+
+@media (max-width: 850px) {
+    .header-inner {
+        flex-wrap: wrap;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    .menu-toggle {
+        display: block;
     }
 
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--light-bg);
-      color: var(--dark);
-      line-height: 1.5;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      overflow-x: hidden;
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        padding-top: 0;
+        border-top: 0 solid var(--border);
+        gap: 0;
+        transition:
+            max-height .35s ease,
+            opacity .25s ease,
+            padding .3s ease,
+            border-width .3s ease,
+            visibility .35s;
     }
 
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translate3d(0, 20px, 0);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
+    nav.open {
+        max-height: 420px;
+        opacity: 1;
+        visibility: visible;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
     }
 
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
+    nav a,
+    nav button {
+        text-align: left;
+        padding: 11px;
+        border-bottom: 1px solid #eee;
+        opacity: 0;
+        transform: translateY(-7px);
+        transition: opacity .25s ease, transform .25s ease;
     }
 
-    header {
-      background: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 3px solid var(--wca-red);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    nav.open a,
+    nav.open button {
+        opacity: 1;
+        transform: translateY(0);
     }
 
-    .navbar {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0.85rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    nav a::after,
+    nav button::after {
+        display: none;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-decoration: none;
-      color: var(--dark);
-    }
+    nav.open a:nth-child(1) { transition-delay: .03s; }
+    nav.open a:nth-child(2) { transition-delay: .07s; }
+    nav.open a:nth-child(3) { transition-delay: .11s; }
+    nav.open a:nth-child(4) { transition-delay: .15s; }
+    nav.open button { transition-delay: .19s; }
 
-    .brand-owl {
-      width: 46px;
-      height: 46px;
-      background: var(--wca-red);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 1.4rem;
-      box-shadow: 0 3px 8px rgba(217, 56, 30, 0.3);
+    .content-grid {
+        grid-template-columns: 1fr;
     }
+}
 
-    .brand-text h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--dark);
-    }
-
-    .brand-text span {
-      font-size: 0.75rem;
-      color: var(--wca-red);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      list-style: none;
-    }
-
-    .nav-link {
-      padding: 0.55rem 0.9rem;
-      color: var(--dark-muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border-radius: 8px;
-      transition: background-color 0.2s, color 0.2s;
-      cursor: pointer;
-    }
-
-    .nav-link:hover, .nav-link.active {
-      color: var(--wca-red);
-      background-color: var(--wca-red-light);
-    }
-
-    .nav-link.admin-tab {
-      display: none;
-      background: #fef2f2;
-      color: var(--wca-red);
-      border: 1px dashed var(--wca-red);
-    }
-
-    .nav-link.admin-tab.unlocked {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .portal-btn {
-      background: var(--wca-red);
-      color: white !important;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: transform 0.2s, background-color 0.2s;
-      text-decoration: none;
-      box-shadow: 0 3px 10px rgba(217, 56, 30, 0.25);
-    }
-
-    .portal-btn:hover {
-      background: var(--wca-red-hover);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .page-view {
-      display: none;
-      flex: 1;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: white;
-      padding: 3rem 1.5rem 3.5rem;
-      position: relative;
-    }
-
-    .hero-content {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid var(--wca-gold);
-      color: var(--wca-gold);
-      padding: 0.35rem 0.85rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-.hero-badgeUpdate {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(55, 238, 55, 0.15);
-      border: 1px solid rgb(144, 238, 144);
-      color: rgb(144, 238, 144);
-      padding: 0.35rem 0.85rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    
-    .hero-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2.75rem;
-      line-height: 1.15;
-      font-weight: 800;
-      margin-bottom: 0.8rem;
-    }
-
-    .hero-title span {
-      color: var(--wca-red);
-    }
-
-    .hero-mission-caption {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #f1f5f9;
-      background: rgba(88, 28, 135, 0.4);
-      border-left: 4px solid var(--wca-gold);
-      padding: 1.25rem 1.5rem;
-      border-radius: 0 12px 12px 0;
-      margin-bottom: 2rem;
-      line-height: 1.6;
-      max-width: 900px;
-    }
-
-    .hero-action-buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-
-    .action-banner-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.25rem 1rem;
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-      transition: transform 0.2s, filter 0.2s;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .action-banner-btn:hover {
-      transform: translate3d(0, -3px, 0);
-      filter: brightness(1.08);
-    }
-
-    .btn-absence { background-color: var(--btn-pink); }
-    .btn-materials { background-color: var(--btn-teal); }
-    .btn-envelopes { background-color: var(--btn-yellow); color: #0f172a; }
-
+@media (max-width: 600px) {
     .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem;
+        padding: 0 13px;
+        margin-top: 16px;
     }
 
-    .school-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 1.75rem;
-      margin-top: 1rem;
+    .header-inner {
+        padding: 10px 13px;
     }
 
-    .widget-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    .brand-name {
+        font-size: 16px;
     }
 
-    .widget-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--light-bg);
+    .brand-subtitle {
+        font-size: 10px;
     }
 
-    .widget-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: var(--wca-red-light);
-      color: var(--wca-red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
+    .welcome {
+        padding: 19px;
     }
 
-    .widget-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
+    .welcome h1 {
+        font-size: 22px;
     }
 
-    .announcement-item {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
+    .staff-grid {
+        grid-template-columns: 1fr;
     }
 
-    .announcement-item:last-child {
-      border-bottom: none;
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .announcement-date {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--wca-red);
-      text-transform: uppercase;
-      margin-bottom: 0.2rem;
+    .kindness-frame {
+        height: 600px;
     }
 
-    .announcement-title {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
+    .page-heading h1 {
+        font-size: 22px;
     }
+}
 
-    .announcement-desc {
-      font-size: 0.875rem;
-      color: var(--dark-muted);
+.animations-off *,
+.animations-off *::before,
+.animations-off *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+.animations-off .staff-card:hover,
+.animations-off .quick-link:hover {
+    transform: none !important;
+}
+
+.animations-off .welcome,
+.animations-off .clock-box {
+    transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
-
-    .directory-header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .add-teacher-btn {
-      background: var(--wca-red);
-      color: white;
-      border: none;
-      padding: 0.65rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.875rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: transform 0.2s, background-color 0.2s;
-      box-shadow: 0 2px 8px rgba(217, 56, 30, 0.25);
-    }
-
-    .add-teacher-btn:hover {
-      background: var(--wca-red-hover);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .search-filter-bar {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 1rem;
-      border-radius: var(--radius);
-      margin-bottom: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      align-items: center;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      position: relative;
-    }
-
-    .search-box i {
-      position: absolute;
-      left: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--dark-muted);
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 0.65rem 0.85rem 0.65rem 2.5rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .search-input:focus { border-color: var(--wca-red); }
-
-    .filter-btn-group {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      padding: 0.45rem 0.85rem;
-      border: 1px solid var(--border);
-      background: white;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--dark-muted);
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s;
-    }
-
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--wca-red);
-      color: white;
-      border-color: var(--wca-red);
-    }
-
-    .directory-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .staff-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .staff-card:hover {
-      transform: translate3d(0, -3px, 0);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    }
-
-    .staff-avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--wca-red-light);
-      color: var(--wca-red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.85rem;
-    }
-
-    .staff-name { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
-    .staff-role { font-size: 0.8rem; color: var(--wca-red); font-weight: 600; margin-bottom: 0.75rem; }
-    .staff-email {
-      font-size: 0.8rem;
-      color: var(--dark-muted);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.35rem 0.7rem;
-      background: var(--light-bg);
-      border-radius: 6px;
-      word-break: break-all;
-    }
-    .staff-email:hover { color: var(--wca-red); background: var(--wca-red-light); }
-
-    .wall-iframe-container {
-      width: 100%;
-      height: 720px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-
-    .wall-iframe-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal {
-      background: white;
-      padding: 1.75rem;
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 450px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .modal-title { font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 700; }
-    .close-modal { background: none; border: none; font-size: 1.2rem; color: var(--dark-muted); cursor: pointer; }
-
-    .form-group { margin-bottom: 1rem; }
-    .form-label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; }
-    .form-input, .form-select { width: 100%; padding: 0.65rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; outline: none; }
-    .form-submit { width: 100%; background: var(--wca-red); color: white; border: none; padding: 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 0.5rem; }
-
-    footer {
-      background: var(--dark);
-      color: white;
-      margin-top: auto;
-      padding: 2.5rem 1.5rem 1.25rem;
-    }
-
-    .footer-content {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .footer-brand h2 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; margin-bottom: 0.5rem; }
-    .footer-brand p { color: #94a3b8; font-size: 0.85rem; max-width: 380px; }
-    .footer-column h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.85rem; color: var(--wca-red); }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-    .footer-links a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
-    .footer-bottom { max-width: 1280px; margin: 1.25rem auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #64748b; }
-
-    @media (max-width: 768px) {
-      .hero-action-buttons { grid-template-columns: 1fr; }
-      .school-grid { grid-template-columns: 1fr; }
-      .footer-content { grid-template-columns: 1fr; }
-      .nav-menu { display: none; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <nav class="navbar">
-      <a href="#" class="brand" onclick="switchPage('home'); return false;">
-        <div class="brand-owl"><i class="fa-solid fa-owl"></i></div>
-        <div class="brand-text">
-          <h1>WCA School Hub</h1>
-          <span>Wisconsin Connections Academy</span>
-        </div>
-      </a>
-
-      <ul class="nav-menu">
-        <li><a class="nav-link active" id="nav-home" onclick="switchPage('home')">Home</a></li>
-        <li><a class="nav-link" id="nav-staff" onclick="switchPage('staff')">Staff Directory (<span id="staff-count">0</span>)</a></li>
-        <li><a class="nav-link" id="nav-wall" onclick="switchPage('wall')">Kindness Wall</a></li>
-        <li><a class="nav-link admin-tab" id="nav-admin" onclick="switchPage('admin')"><i class="fa-solid fa-shield-halved"></i> Admin Queue (<span id="admin-count">0</span>)</a></li>
-      </ul>
-
-      <a href="https://www.connexus.com/" target="_blank" class="portal-btn">
-        <i class="fa-solid fa-right-to-bracket"></i> Pearson Online Classroom
-      </a>
-    </nav>
-  </header>
-
-  <div id="page-home" class="page-view active">
-    <section class="hero">
-      <div class="hero-content reveal-on-scroll">
-        <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> Official Student & Family Portal</div>
-        <div class="hero-badgeUpdate"><i class="fa-solid fa-graduation-cap"></i> Current Build: V1.5.7 -- OpenTesting, Updated Admin Portal, Fixed Issues </div>
-        <h2 class="hero-title">Wisconsin Connections Academy <span>Hub</span></h2>
-        
-        <div class="hero-mission-caption">
-          MISSION: Inspire Every Student, Every Day by partnering with families to best meet the needs of individual students in a flexible learning environment for a lifetime of learning.
-        </div>
-
-        <div class="hero-action-buttons">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeeUSJ_FVgHVb4MgCbruMY4jO3Z0QdbCIPO-CIAS0nUOYCW9A/viewform?usp=sf_link" target="_blank" class="action-banner-btn btn-absence">
-            <i class="fa-solid fa-calendar-minus" style="margin-right:0.6rem;"></i> REPORT AN ABSENCE
-          </a>
-          <a href="https://drive.google.com/file/d/15Ls43EmqOck668mOEgrhzqhgsEsXyELn/view?usp=sharing" target="_blank" class="action-banner-btn btn-materials">
-            <i class="fa-solid fa-box-open" style="margin-right:0.6rem;"></i> RETURNING MATERIALS
-          </a>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6X1D0N1qy-ukIQun8kfrNn-zosneGCsl2Sj1IFPtOtYJ8aA/viewform?usp=sf_link" target="_blank" class="action-banner-btn btn-envelopes">
-            <i class="fa-solid fa-envelope-open-text" style="margin-right:0.6rem;"></i> PREPAID ENVELOPES
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="container">
-      <div class="school-grid">
-        <div>
-          <div class="widget-card reveal-on-scroll">
-            <div class="widget-header">
-              <div class="widget-icon"><i class="fa-solid fa-bell"></i></div>
-              <h3 class="widget-title">Live School Announcements</h3>
+<header>
+    <div class="header-inner">
+        <a href="#" class="brand" onclick="showPage('home'); return false;">
+            <div>
+                <div class="brand-name">WCA School Hub</div>
+                <div class="brand-subtitle">Wisconsin Connections Academy</div>
             </div>
-            <div class="announcement-item">
-              <div class="announcement-date">Today • Night Owls Bulletin</div>
-              <div class="announcement-title">Welcome to the WCA Academic Year!</div>
-              <div class="announcement-desc">Be sure to check Pearson Online Classroom daily for live ClassLive sessions, teacher contact hours, and upcoming project deadlines.</div>
-            </div>
-            <div class="announcement-item">
-              <div class="announcement-date">Student Life</div>
-              <div class="announcement-title">Share Your Positive Thoughts on the Kindness Wall!</div>
-              <div class="announcement-desc">Post encouraging messages and artwork directly to the official WCA YouUplift wall.</div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="widget-card reveal-on-scroll">
-            <div class="widget-header">
-              <div class="widget-icon"><i class="fa-solid fa-clock"></i></div>
-              <h3 class="widget-title">Virtual Bell & Time</h3>
-            </div>
-            <p style="font-size: 0.9rem; color: var(--dark-muted); margin-bottom: 0.5rem;">Current Central Time (CT):</p>
-            <h4 id="live-clock" style="font-size: 1.6rem; font-family: 'Outfit'; color: var(--wca-red);">--:--:-- --</h4>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div id="page-staff" class="page-view">
-    <div class="container">
-      <div class="directory-header-bar">
-        <div>
-          <h2 class="section-title" style="font-family:'Outfit',sans-serif; font-size:1.75rem;">Staff Directory</h2>
-          <p style="color: var(--dark-muted);">Find certified teachers and leadership at WCA.</p>
-        </div>
-        <button class="add-teacher-btn" onclick="openAddModal()">
-          <i class="fa-solid fa-user-plus"></i> Submit Missing Teacher
-        </button>
-      </div>
-
-      <div class="search-filter-bar">
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="staff-search" class="search-input" placeholder="Search by name, role, or subject..." onkeyup="filterStaff()">
-        </div>
-        <div class="filter-btn-group">
-          <button class="filter-btn active" onclick="setCategory('all', this)">All Staff</button>
-          <button class="filter-btn" onclick="setCategory('Leadership', this)">Leadership</button>
-          <button class="filter-btn" onclick="setCategory('Elementary', this)">Elementary</button>
-          <button class="filter-btn" onclick="setCategory('High School / Middle', this)">Middle/High</button>
-          <button class="filter-btn" onclick="setCategory('Support Staff', this)">Support Staff</button>
-        </div>
-      </div>
-
-      <div class="directory-grid" id="staff-grid"></div>
-    </div>
-  </div>
-
-  <div id="page-wall" class="page-view">
-    <div class="container">
-      <div class="directory-header-bar">
-        <div>
-          <h2 class="section-title" style="font-family:'Outfit',sans-serif; font-size:1.75rem;">WCA Student Kindness Wall</h2>
-          <p style="color: var(--dark-muted);">Share positive quotes, encouragement, and artwork with fellow Night Owls!</p>
-        </div>
-        <a href="https://youuplift.com/wisconsin-connections-academy-kindness-wall/" target="_blank" class="add-teacher-btn" style="text-decoration:none;">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Wall in New Tab
         </a>
-      </div>
 
-      <div class="wall-iframe-container reveal-on-scroll">
-        <iframe src="https://youuplift.com/wisconsin-connections-academy-kindness-wall/" title="Wisconsin Connections Academy Kindness Wall"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <div id="page-admin" class="page-view">
-    <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-        <div>
-          <h2 class="section-title" style="font-family:'Outfit',sans-serif; font-size:1.75rem;"><i class="fa-solid fa-shield-halved"></i> Admin Teacher Approval Queue</h2>
-          <p style="color: var(--dark-muted);">Review pending teacher submissions currently in the queue.</p>
-        </div>
-        <button onclick="handleAdminLogout()" style="background:#ef4444; color:white; border:none; padding:0.6rem 1rem; border-radius:8px; font-weight:700; cursor:pointer;">
-          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
         </button>
-      </div>
 
-      <div id="admin-pending-grid" class="directory-grid"></div>
+        <nav id="mainNav">
+            <a href="#" onclick="showPage('home'); return false;">Home</a>
+            <a href="#" onclick="showPage('staff'); return false;">Staff Directory</a>
+            <a href="#" onclick="showPage('kindness'); return false;">Kindness Wall</a>
+            <a href="#" id="adminNav" style="display:none;" onclick="showPage('admin'); return false;">Admin Queue</a>
+            <a href="https://www.connexus.com/" target="_blank" rel="noopener">Pearson Classroom ↗</a>
+            <button type="button" onclick="openModal('settingsModal')">⚙ Settings</button>
+        </nav>
     </div>
-  </div>
+</header>
 
-  <div class="modal-overlay" id="add-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-user-plus"></i> Submit Teacher to Admin Queue</h3>
-        <button class="close-modal" onclick="closeAddModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <form id="add-teacher-form" onsubmit="handleAddTeacher(event)">
-        <div class="form-group">
-          <label class="form-label" for="teacher-name">Full Name</label>
-          <input type="text" id="teacher-name" class="form-input" placeholder="e.g. Jane Smith" required>
+<main class="container">
+
+    <section class="page active" id="home">
+        <div class="welcome">
+            <div class="welcome-label">Wisconsin Connections Academy</div>
+            <h1>Welcome to the WCA School Hub</h1>
+            <p>Your place for school information, staff contacts, helpful links, announcements, and resources for the WCA community.</p>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="teacher-role">Title / Subject</label>
-          <input type="text" id="teacher-role" class="form-input" placeholder="e.g. Science Teacher" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="teacher-category">Category</label>
-          <select id="teacher-category" class="form-select" required>
-            <option value="Elementary">Elementary (4K-5)</option>
-            <option value="High School / Middle">Middle/High School</option>
-            <option value="Leadership">Leadership</option>
-            <option value="Support Staff">Support Staff</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="teacher-email">Email Address</label>
-          <input type="email" id="teacher-email" class="form-input" placeholder="e.g. SMITHJANE@aasd.k12.wi.us" required>
-        </div>
-        <button type="submit" class="form-submit">Send to Admin Queue</button>
-      </form>
-    </div>
-  </div>
 
-  <div class="modal-overlay" id="admin-login-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-lock"></i> Admin Portal Login</h3>
-        <button class="close-modal" onclick="closeAdminModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <form onsubmit="handleAdminLogin(event)">
-        <div class="form-group">
-          <label class="form-label" for="admin-passcode">Enter Admin Passcode</label>
-          <input type="password" id="admin-passcode" class="form-input" placeholder="Passcode" required>
-        </div>
-        <button type="submit" class="form-submit">Authenticate Active Session</button>
-      </form>
-    </div>
-  </div>
+        <div class="content-grid">
+            <div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>School Announcements</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="announcement">
+                            <span class="announcement-date">WCA School Hub</span>
+                            <h3>Welcome to the School Hub</h3>
+                            <p>Use this site to find staff contact information, school resources, and other helpful links.</p>
+                        </div>
+                        <div class="announcement">
+                            <span class="announcement-date">Helpful Reminder</span>
+                            <h3>Keep Your Contact Information Updated</h3>
+                            <p>Make sure your contact information is current so the school can reach you when needed.</p>
+                        </div>
+                    </div>
+                </div>
 
-  <footer>
-    <div class="footer-content">
-      <div class="footer-brand">
-        <h2>Wisconsin Connections Academy</h2>
-        <p>Tuition-free virtual charter school serving statewide in partnership with Appleton Area School District.</p>
-      </div>
-      <div class="footer-column">
-        <h3>Links</h3>
-        <ul class="footer-links">
-          <li><a href="https://www.connexus.com/" target="_blank">Pearson Online Classroom</a></li>
-          <li><a onclick="switchPage('staff')">Staff Directory</a></li>
-          <li><a onclick="switchPage('wall')">Kindness Wall</a></li>
-          <li id="footer-login-item"><a onclick="openAdminModal()" style="color: #ef4444;"><i class="fa-solid fa-lock"></i> Admin Login</a></li>
-        </ul>
-      </div>
-      <div class="footer-column">
-        <h3>Contact</h3>
-        <ul class="footer-links">
-          <li><a href="tel:18335910251"><i class="fa-solid fa-phone"></i> 1-833-591-0251</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; Wisconsin Connections Academy. Built by Aaron Trusty (With Bad DEVELOPMENT).</p>
-      <p>Appleton Area School District</p>
-    </div>
-  </footer>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>School Resources</h2>
+                    </div>
+                    <div class="panel-body">
+                        <a class="quick-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeeUSJ_FVgHVb4MgCbruMY4jO3Z0QdbCIPO-CIAS0nUOYCW9A/viewform?usp=sf_link" target="_blank" rel="noopener">
+                            <div class="quick-icon">A</div>
+                            <div>
+                                <strong>Report an Absence</strong>
+                                <small>Submit an absence notification form.</small>
+                            </div>
+                        </a>
 
-  <script>
-    const defaultStaff = [
-      { id: 1, name: "Michelle Mueller", role: "Principal / School Leader", category: "Leadership", email: "MUELLERMICHELL@aasd.k12.wi.us" },
-      { id: 2, name: "Lori Donaldson", role: "Dean of Students", category: "Leadership", email: "DONALDSONLORI@aasd.k12.wi.us" },
-      { id: 3, name: "Sarah Bauer", role: "English Language Arts", category: "High School / Middle", email: "BAUERSARAH@aasd.k12.wi.us" },
-      { id: 4, name: "Tiffany Bauman", role: "Chemistry, Physical Science", category: "High School / Middle", email: "BAUMANTIFFANY@aasd.k12.wi.us" },
-      { id: 5, name: "Kali Behnke", role: "Fourth Grade", category: "Elementary", email: "BEHNKEKALI@aasd.k12.wi.us" },
-      { id: 6, name: "Josh Bohlen", role: "School Resource Officer", category: "Support Staff", email: "josh.bohlen@grandchutewi.gov" },
-      { id: 7, name: "Jason Cummings", role: "English Language Arts", category: "High School / Middle", email: "CUMMINGSJASON@aasd.k12.wi.us" },
-      { id: 8, name: "Caden DeBruin", role: "Business & Marketing", category: "High School / Middle", email: "DEBRUINCADEN@aasd.k12.wi.us" },
-      { id: 9, name: "Jonathan Doden", role: "Math Teacher", category: "High School / Middle", email: "DODENJONATHAN@aasd.k12.wi.us" },
-      { id: 10, name: "Debra Dorn", role: "Administrative Assistant", category: "Support Staff", email: "DORNDEBRA@aasd.k12.wi.us" },
-      { id: 11, name: "Nicole Dutter", role: "First Grade Teacher", category: "Elementary", email: "DUTTERNICOLE@aasd.k12.wi.us" },
-      { id: 12, name: "Kathryn Gardner", role: "School Nurse", category: "Support Staff", email: "GARDNERKATHRYN@aasd.k12.wi.us" },
-      { id: 13, name: "Nickolas Giese", role: "Math Teacher", category: "High School / Middle", email: "GIESENICKOLAS@aasd.k12.wi.us" },
-      { id: 14, name: "Winter Giese", role: "Administrative Assistant", category: "Support Staff", email: "GIESEWINTER@aasd.k12.wi.us" },
-      { id: 15, name: "Nathan Hazen", role: "Social Studies Teacher", category: "High School / Middle", email: "HAZENNATHAN@aasd.k12.wi.us" },
-      { id: 16, name: "Matthew Hohensee", role: "Fifth Grade Teacher", category: "Elementary", email: "HOHENSEEMATTHE@aasd.k12.wi.us" },
-      { id: 17, name: "Jennifer Johnston", role: "English Language Arts", category: "High School / Middle", email: "JOHNSTONJENNIF@aasd.k12.wi.us" },
-      { id: 18, name: "Elizabeth Koski", role: "English Language Arts", category: "High School / Middle", email: "KOSKIELIZABETH@aasd.k12.wi.us" },
-      { id: 19, name: "Sammantha Kuhnke", role: "4K & Kindergarten Teacher", category: "Elementary", email: "KUHNKESAMMANTH@aasd.k12.wi.us" },
-      { id: 20, name: "Megan Lisowe", role: "Literacy Interventionist", category: "Support Staff", email: "LISOWEMEGAN@aasd.k12.wi.us" },
-      { id: 21, name: "Alma Lopez Lara", role: "English Learner Teacher", category: "Support Staff", email: "LOPEZLARAALMA@aasd.k12.wi.us" },
-      { id: 22, name: "Robert Pennewell", role: "Middle School Teacher", category: "High School / Middle", email: "PENNEWELLROBER@aasd.k12.wi.us" },
-      { id: 23, name: "Samantha Aldava", role: "Fifth Grade Teacher", category: "Elementary", email: "ALDAVASAMANTHA@aasd.k12.wi.us" },
-      { id: 24, name: "Emma Adams", role: "Special Education Teacher", category: "Support Staff", email: "ADAMSEMMA@aasd.k12.wi.us" },
-      { id: 25, name: "Leslie Albor", role: "K-12 Counselor", category: "Support Staff", email: "ALBORLESLIE@aasd.k12.wi.us" }
-    ];
+                        <a class="quick-link" href="https://drive.google.com/file/d/15Ls43EmqOck668mOEgrhzqhgsEsXyELn/view?usp=sharing" target="_blank" rel="noopener">
+                            <div class="quick-icon">R</div>
+                            <div>
+                                <strong>Returning Materials</strong>
+                                <small>Information about returning school materials.</small>
+                            </div>
+                        </a>
 
-    let staffMembers = [];
-    let currentCategory = 'all';
-    let adminToken = sessionStorage.getItem('wca_admin_token') || null;
+                        <a class="quick-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd6X1D0N1qy-ukIQun8kfrNn-zosneGCsl2Sj1IFPtOtYJ8aA/viewform?usp=sf_link" target="_blank" rel="noopener">
+                            <div class="quick-icon">E</div>
+                            <div>
+                                <strong>Request Prepaid Envelopes</strong>
+                                <small>Request an envelope for returning materials.</small>
+                            </div>
+                        </a>
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible');
-      });
-    }, { threshold: 0.1 });
-
-    function initScrollAnimations() {
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
-    }
-
-    function updateClock() {
-      const clockEl = document.getElementById('live-clock');
-      if (clockEl) {
-        clockEl.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago' });
-      }
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    async function loadTeachers() {
-      try {
-        const res = await fetch('/api/teachers');
-        if (!res.ok) throw new Error("Server offline");
-        staffMembers = await res.json();
-      } catch (err) {
-        staffMembers = [...defaultStaff];
-      }
-      filterStaff();
-    }
-
-    function renderStaff(list) {
-      const grid = document.getElementById('staff-grid');
-      grid.innerHTML = '';
-      document.getElementById('staff-count').textContent = list.length;
-
-      if (list.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--dark-muted);">No staff members found matching search.</div>`;
-        return;
-      }
-      list.forEach(member => {
-        const initials = member.name.split(' ').map(n => n[0]).join('');
-        const card = document.createElement('div');
-        card.className = 'staff-card reveal-on-scroll';
-        card.innerHTML = `
-          <div class="staff-avatar">${initials}</div>
-          <h3 class="staff-name">${member.name}</h3>
-          <div class="staff-role">${member.role}</div>
-          <a href="mailto:${member.email}" class="staff-email"><i class="fa-regular fa-envelope"></i> ${member.email}</a>
-        `;
-        grid.appendChild(card);
-        observer.observe(card);
-      });
-    }
-
-    async function renderAdminQueue() {
-      const grid = document.getElementById('admin-pending-grid');
-      grid.innerHTML = '';
-
-      if (!adminToken) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--wca-red); padding: 2rem; font-weight:700;"><i class="fa-solid fa-lock"></i> HTTP 401 Unauthorized: You are not currently logged in as an active admin.</div>`;
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/admin/pending', {
-          headers: { 'Authorization': `Bearer ${adminToken}` }
-        });
-
-        if (res.status === 401) {
-          handleAdminLogout();
-          throw new Error("Session expired or invalid.");
-        }
-
-        if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
-
-        const pendingQueue = await res.json();
-        document.getElementById('admin-count').textContent = pendingQueue.length;
-
-        if (pendingQueue.length === 0) {
-          grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--dark-muted);">No pending teacher requests awaiting review!</div>`;
-          return;
-        }
-
-        pendingQueue.forEach((member) => {
-          const card = document.createElement('div');
-          card.className = 'staff-card';
-          card.style.borderColor = '#f59e0b';
-          card.innerHTML = `
-            <div class="staff-avatar" style="background:#fef3c7; color:#d97706;"><i class="fa-solid fa-user-clock"></i></div>
-            <h3 class="staff-name">${member.name}</h3>
-            <div class="staff-role">${member.role}</div>
-            <div class="staff-email" style="margin-bottom: 1rem;">${member.email}</div>
-            <div style="display:flex; gap:0.5rem; width:100%;">
-              <button onclick="approveTeacher(${member.id})" style="flex:1; background:#10b981; color:white; border:none; padding:0.5rem; border-radius:6px; font-weight:700; cursor:pointer;"><i class="fa-solid fa-check"></i> Approve</button>
-              <button onclick="rejectTeacher(${member.id})" style="background:#ef4444; color:white; border:none; padding:0.5rem 0.8rem; border-radius:6px; font-weight:700; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+                        <a class="quick-link" href="https://www.connexus.com/" target="_blank" rel="noopener">
+                            <div class="quick-icon">P</div>
+                            <div>
+                                <strong>Pearson Online Classroom</strong>
+                                <small>Open the online learning platform.</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
             </div>
-          `;
-          grid.appendChild(card);
-        });
-      } catch (err) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--wca-red); font-weight:700; padding:2rem;"><i class="fa-solid fa-triangle-exclamation"></i> Access Restricted: ${err.message}</div>`;
-      }
-    }
 
-    function filterStaff() {
-      const searchVal = document.getElementById('staff-search').value.toLowerCase();
-      const filtered = staffMembers.filter(member => {
-        const matchesSearch = member.name.toLowerCase().includes(searchVal) ||
-                              member.role.toLowerCase().includes(searchVal) ||
-                              member.email.toLowerCase().includes(searchVal);
-        const matchesCat = currentCategory === 'all' || member.category.includes(currentCategory);
-        return matchesSearch && matchesCat;
-      });
-      renderStaff(filtered);
-    }
+            <aside>
+                <div class="clock-box">
+                    <div class="clock-label">Current Wisconsin Time</div>
+                    <div id="clock">--:--:--</div>
+                    <div id="clock-date">Loading date...</div>
+                </div>
 
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterStaff();
-    }
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Quick Navigation</h2>
+                    </div>
+                    <div class="panel-body">
+                        <a class="quick-link" href="#" onclick="showPage('staff'); return false;">
+                            <div class="quick-icon">S</div>
+                            <div>
+                                <strong>Staff Directory</strong>
+                                <small>Find teachers and school staff.</small>
+                            </div>
+                        </a>
+                        <a class="quick-link" href="#" onclick="showPage('kindness'); return false;">
+                            <div class="quick-icon">K</div>
+                            <div>
+                                <strong>Kindness Wall</strong>
+                                <small>Share something positive.</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
 
-    function switchPage(pageId) {
-      if (pageId === 'admin' && !adminToken) {
-        alert("Server Security Notice: Active admin session required to open Admin Queue.");
-        openAdminModal();
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Need Help?</h2>
+                    </div>
+                    <div class="panel-body">
+                        <p style="font-size:13px; margin-top:0;">For general assistance, contact Wisconsin Connections Academy.</p>
+                        <p style="font-size:14px; font-weight:bold; color:var(--navy);">1-833-591-0251</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="page" id="staff">
+        <div class="page-heading">
+            <h1>Staff Directory</h1>
+            <p>Find contact information for Wisconsin Connections Academy staff.</p>
+        </div>
+
+        <div class="directory-tools">
+            <input type="search" class="search-input" id="staffSearch" placeholder="Search by name, subject, or email..." autocomplete="off">
+
+            <div class="filter-list" id="staffFilters">
+                <button class="filter-btn active" data-filter="All">All Staff</button>
+                <button class="filter-btn" data-filter="Leadership">Leadership</button>
+                <button class="filter-btn" data-filter="Elementary">Elementary</button>
+                <button class="filter-btn" data-filter="High School / Middle">High School / Middle</button>
+                <button class="filter-btn" data-filter="Support Staff">Support Staff</button>
+            </div>
+        </div>
+
+        <p class="staff-count" id="staffCount">Loading staff...</p>
+        <div class="staff-grid" id="staffGrid"></div>
+
+        <div style="margin-top:22px; background:white; border:1px solid var(--border); border-radius:var(--radius); padding:17px;">
+            <h3 style="margin:0 0 5px; font-size:15px; color:var(--navy);">Missing someone?</h3>
+            <p style="font-size:13px; color:#666; margin:0 0 12px;">Let us know if a staff member is missing or if their information needs updating.</p>
+            <button class="btn" onclick="openModal('submitModal')">Submit Staff Information</button>
+        </div>
+    </section>
+
+    <section class="page" id="kindness">
+        <div class="page-heading">
+            <h1>Kindness Wall</h1>
+            <p>A place to recognize others and spread positivity throughout the WCA community.</p>
+        </div>
+
+        <div class="kindness-intro">
+            <p style="margin:0 0 10px; font-size:13px;">Visit the Wisconsin Connections Academy Kindness Wall to share encouraging messages and recognize members of the school community.</p>
+            <a class="btn btn-secondary" href="https://youuplift.com/wisconsin-connections-academy-kindness-wall/" target="_blank" rel="noopener">Open Kindness Wall ↗</a>
+        </div>
+
+        <iframe class="kindness-frame" src="https://youuplift.com/wisconsin-connections-academy-kindness-wall/" title="WCA Kindness Wall" loading="lazy"></iframe>
+    </section>
+
+    <section class="page" id="admin">
+        <div class="page-heading">
+            <h1>Admin Queue</h1>
+            <p>Review staff directory submissions.</p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Pending Submissions</h2>
+                <button class="btn btn-small" onclick="loadPending()">Refresh</button>
+            </div>
+            <div class="panel-body">
+                <div id="pendingList">
+                    <p style="color:#777; font-size:13px;">Loading submissions...</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-secondary" onclick="adminLogout()">Log Out</button>
+    </section>
+
+</main>
+
+<div class="modal" id="submitModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Submit Staff Information</h2>
+            <button class="close-modal" onclick="closeModal('submitModal')">&times;</button>
+        </div>
+
+        <div class="status-message" id="submitStatus"></div>
+
+        <form id="submitForm">
+            <div class="form-group">
+                <label for="submitName">Staff Member Name</label>
+                <input id="submitName" name="name" required maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label for="submitRole">Position / Role</label>
+                <input id="submitRole" name="role" required maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label for="submitCategory">Category</label>
+                <select id="submitCategory" name="category" required>
+                    <option value="">Select a category</option>
+                    <option>Leadership</option>
+                    <option>Elementary</option>
+                    <option>High School / Middle</option>
+                    <option>Support Staff</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="submitEmail">Email Address</label>
+                <input id="submitEmail" name="email" type="email" required maxlength="150">
+            </div>
+
+            <button class="btn" type="submit" id="submitButton">Submit for Review</button>
+            <p class="form-note">Submissions are reviewed by an administrator before appearing in the directory.</p>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Administrator Login</h2>
+            <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
+        </div>
+
+        <div class="status-message" id="loginStatus"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input id="adminPassword" type="password" required autocomplete="current-password">
+            </div>
+            <button class="btn" type="submit" id="loginButton">Log In</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="settingsModal">
+    <div class="modal-content settings-content">
+        <div class="modal-heading">
+            <h2>Site Settings</h2>
+            <button class="close-modal" onclick="closeModal('settingsModal')">&times;</button>
+        </div>
+
+        <div class="settings-section">
+            <h3>Appearance</h3>
+            <p>Customize how the School Hub looks on your device.</p>
+
+            <label class="setting-option" for="animationToggle">
+                <span>
+                    <strong>Animations</strong>
+                    <small>Enable transitions, dropdowns, and idle movement.</small>
+                </span>
+                <input type="checkbox" id="animationToggle" checked>
+            </label>
+        </div>
+
+        <div class="settings-section">
+            <h3>Accent Color</h3>
+            <p>Change the main highlight color used throughout the site.</p>
+
+            <div class="color-options">
+                <button type="button" class="color-choice selected" data-color="#a51d2d" style="--choice:#a51d2d" aria-label="WCA Red" title="WCA Red"></button>
+                <button type="button" class="color-choice" data-color="#244b78" style="--choice:#244b78" aria-label="Blue" title="Blue"></button>
+                <button type="button" class="color-choice" data-color="#39734b" style="--choice:#39734b" aria-label="Green" title="Green"></button>
+                <button type="button" class="color-choice" data-color="#704b91" style="--choice:#704b91" aria-label="Purple" title="Purple"></button>
+                <button type="button" class="color-choice" data-color="#b46b24" style="--choice:#b46b24" aria-label="Orange" title="Orange"></button>
+            </div>
+
+            <label class="custom-color-label" for="customColor">Custom color</label>
+            <input type="color" id="customColor" value="#a51d2d">
+        </div>
+
+        <div class="settings-section">
+            <h3>Reset</h3>
+            <p>Restore the original WCA School Hub appearance.</p>
+            <button class="btn btn-secondary" id="resetSettings">Reset Settings</button>
+        </div>
+
+        <p class="settings-note">Settings are saved automatically on this device.</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <h3>WCA School Hub</h3>
+                <p>An independent resource hub for the Wisconsin Connections Academy community. Find staff information, school resources, and useful links.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showPage('home'); return false;">Home</a>
+                <a href="#" onclick="showPage('staff'); return false;">Staff Directory</a>
+                <a href="#" onclick="showPage('kindness'); return false;">Kindness Wall</a>
+                <a href="https://www.connexus.com/" target="_blank" rel="noopener">Pearson Classroom</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Wisconsin Connections Academy</p>
+                <p style="margin-top:7px;">1-833-591-0251</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> WCA School Hub</span>
+            <span>Built by Aaron Trusty (With Bad DEVELOPMENT)</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+const defaultStaff = [
+    { id: 1, name: "Michelle Mueller", role: "Principal / School Leader", category: "Leadership", email: "MUELLERMICHELL@aasd.k12.wi.us" },
+    { id: 2, name: "Lori Donaldson", role: "Dean of Students", category: "Leadership", email: "DONALDSONLORI@aasd.k12.wi.us" },
+    { id: 3, name: "Sarah Bauer", role: "English Language Arts", category: "High School / Middle", email: "BAUERSARAH@aasd.k12.wi.us" },
+    { id: 4, name: "Tiffany Bauman", role: "Chemistry, Physical Science", category: "High School / Middle", email: "BAUMANTIFFANY@aasd.k12.wi.us" },
+    { id: 5, name: "Kali Behnke", role: "Fourth Grade", category: "Elementary", email: "BEHNKEKALI@aasd.k12.wi.us" },
+    { id: 6, name: "Josh Bohlen", role: "School Resource Officer", category: "Support Staff", email: "josh.bohlen@grandchutewi.gov" },
+    { id: 7, name: "Jason Cummings", role: "English Language Arts", category: "High School / Middle", email: "CUMMINGSJASON@aasd.k12.wi.us" },
+    { id: 8, name: "Caden DeBruin", role: "Business & Marketing", category: "High School / Middle", email: "DEBRUINCADEN@aasd.k12.wi.us" },
+    { id: 9, name: "Jonathan Doden", role: "Math Teacher", category: "High School / Middle", email: "DODENJONATHAN@aasd.k12.wi.us" },
+    { id: 10, name: "Debra Dorn", role: "Administrative Assistant", category: "Support Staff", email: "DORNDEBRA@aasd.k12.wi.us" },
+    { id: 11, name: "Nicole Dutter", role: "First Grade Teacher", category: "Elementary", email: "DUTTERNICOLE@aasd.k12.wi.us" },
+    { id: 12, name: "Kathryn Gardner", role: "School Nurse", category: "Support Staff", email: "GARDNERKATHRYN@aasd.k12.wi.us" },
+    { id: 13, name: "Nickolas Giese", role: "Math Teacher", category: "High School / Middle", email: "GIESENICKOLAS@aasd.k12.wi.us" },
+    { id: 14, name: "Winter Giese", role: "Administrative Assistant", category: "Support Staff", email: "GIESEWINTER@aasd.k12.wi.us" },
+    { id: 15, name: "Nathan Hazen", role: "Social Studies Teacher", category: "High School / Middle", email: "HAZENNATHAN@aasd.k12.wi.us" },
+    { id: 16, name: "Matthew Hohensee", role: "Fifth Grade Teacher", category: "Elementary", email: "HOHENSEEMATTHE@aasd.k12.wi.us" },
+    { id: 17, name: "Jennifer Johnston", role: "English Language Arts", category: "High School / Middle", email: "JOHNSTONJENNIF@aasd.k12.wi.us" },
+    { id: 18, name: "Elizabeth Koski", role: "English Language Arts", category: "High School / Middle", email: "KOSKIELIZABETH@aasd.k12.wi.us" },
+    { id: 19, name: "Sammantha Kuhnke", role: "4K & Kindergarten Teacher", category: "Elementary", email: "KUHNKESAMMANTH@aasd.k12.wi.us" },
+    { id: 20, name: "Megan Lisowe", role: "Literacy Interventionist", category: "Support Staff", email: "LISOWEMEGAN@aasd.k12.wi.us" },
+    { id: 21, name: "Alma Lopez Lara", role: "English Learner Teacher", category: "Support Staff", email: "LOPEZLARAALMA@aasd.k12.wi.us" },
+    { id: 22, name: "Robert Pennewell", role: "Middle School Teacher", category: "High School / Middle", email: "PENNEWELLROBER@aasd.k12.wi.us" },
+    { id: 23, name: "Samantha Aldava", role: "Fifth Grade Teacher", category: "Elementary", email: "ALDAVASAMANTHA@aasd.k12.wi.us" },
+    { id: 24, name: "Emma Adams", role: "Special Education Teacher", category: "Support Staff", email: "ADAMSEMMA@aasd.k12.wi.us" },
+    { id: 25, name: "Leslie Albor", role: "K-12 Counselor", category: "Support Staff", email: "ALBORLESLIE@aasd.k12.wi.us" }
+];
+
+let staff = [...defaultStaff];
+let activeFilter = "All";
+let adminToken = sessionStorage.getItem("wca_admin_token");
+
+const defaultSettings = {
+    animations: true,
+    accent: "#a51d2d"
+};
+
+let siteSettings = { ...defaultSettings };
+
+function showPage(pageName) {
+    if (pageName === "admin" && !adminToken) {
+        openModal("loginModal");
         return;
-      }
-
-      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-
-      document.getElementById('page-' + pageId).classList.add('active');
-      const activeNav = document.getElementById('nav-' + pageId);
-      if (activeNav) activeNav.classList.add('active');
-
-      if (pageId === 'admin') renderAdminQueue();
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      initScrollAnimations();
     }
 
-    function openAddModal() { document.getElementById('add-modal').classList.add('active'); }
-    function closeAddModal() { document.getElementById('add-modal').classList.remove('active'); }
-    function openAdminModal() { document.getElementById('admin-login-modal').classList.add('active'); }
-    function closeAdminModal() { document.getElementById('admin-login-modal').classList.remove('active'); }
-
-    async function handleAddTeacher(e) {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById('teacher-name').value,
-        role: document.getElementById('teacher-role').value,
-        category: document.getElementById('teacher-category').value,
-        email: document.getElementById('teacher-email').value
-      };
-
-      try {
-        const res = await fetch('/api/teachers/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          closeAddModal();
-          document.getElementById('add-teacher-form').reset();
-          alert("Submitted! Request sent to server queue.");
-        }
-      } catch (err) {
-        alert("Server offline: Unable to submit request.");
-      }
-    }
-
-    async function handleAdminLogin(e) {
-      e.preventDefault();
-      const passcode = document.getElementById('admin-passcode').value;
-
-      try {
-        const res = await fetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ passcode })
-        });
-
-        const data = await res.json();
-        if (res.ok && data.token) {
-          adminToken = data.token;
-          sessionStorage.setItem('wca_admin_token', adminToken);
-          document.getElementById('nav-admin').classList.add('unlocked');
-          closeAdminModal();
-          switchPage('admin');
-        } else {
-          alert("Access Denied: " + (data.error || "Invalid passcode"));
-        }
-      } catch (err) {
-        alert("Server offline: Cannot authenticate.");
-      }
-    }
-
-    async function handleAdminLogout() {
-      if (adminToken) {
-        try {
-          await fetch('/api/admin/logout', {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${adminToken}` }
-          });
-        } catch (err) {}
-      }
-      adminToken = null;
-      sessionStorage.removeItem('wca_admin_token');
-      document.getElementById('nav-admin').classList.remove('unlocked');
-      switchPage('home');
-    }
-
-    async function approveTeacher(id) {
-      try {
-        const res = await fetch(`/api/admin/approve/${id}`, {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${adminToken}` }
-        });
-
-        if (res.ok) {
-          await loadTeachers();
-          await renderAdminQueue();
-        } else {
-          alert("Server rejected request (Unauthorized or expired session)");
-        }
-      } catch (err) {
-        alert("Error connecting to server.");
-      }
-    }
-
-    async function rejectTeacher(id) {
-      try {
-        const res = await fetch(`/api/admin/reject/${id}`, {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${adminToken}` }
-        });
-
-        if (res.ok) {
-          await renderAdminQueue();
-        }
-      } catch (err) {
-        alert("Error connecting to server.");
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      if (adminToken) {
-        document.getElementById('nav-admin').classList.add('unlocked');
-      }
-      loadTeachers();
-      initScrollAnimations();
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
     });
-  </script>
+
+    const target = document.getElementById(pageName);
+    if (!target) return;
+
+    target.classList.add("active");
+
+    closeMobileNav();
+
+    window.scrollTo({
+        top: 0,
+        behavior: siteSettings.animations ? "smooth" : "instant"
+    });
+
+    if (pageName === "admin") {
+        loadPending();
+    }
+}
+
+function closeMobileNav() {
+    document.getElementById("mainNav").classList.remove("open");
+    document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+}
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+    const nav = document.getElementById("mainNav");
+    const isOpen = nav.classList.toggle("open");
+
+    document.getElementById("menuToggle").setAttribute("aria-expanded", String(isOpen));
+});
+
+document.addEventListener("click", event => {
+    const nav = document.getElementById("mainNav");
+    const toggle = document.getElementById("menuToggle");
+
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        closeMobileNav();
+    }
+});
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-US", {
+            timeZone: "America/Chicago",
+            hour: "numeric",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+
+    document.getElementById("clock-date").textContent =
+        now.toLocaleDateString("en-US", {
+            timeZone: "America/Chicago",
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function renderStaff() {
+    const grid = document.getElementById("staffGrid");
+    const search = document.getElementById("staffSearch").value.trim().toLowerCase();
+
+    const filtered = staff.filter(person => {
+        const matchesFilter = activeFilter === "All" || person.category === activeFilter;
+
+        const searchable = [
+            person.name,
+            person.role,
+            person.category,
+            person.email
+        ].join(" ").toLowerCase();
+
+        return matchesFilter && searchable.includes(search);
+    });
+
+    document.getElementById("staffCount").textContent =
+        `Showing ${filtered.length} of ${staff.length} staff members`;
+
+    grid.replaceChildren();
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "no-results";
+        empty.textContent = "No staff members matched your search.";
+        grid.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(person => {
+        const card = document.createElement("article");
+        card.className = "staff-card";
+
+        const name = document.createElement("h3");
+        name.textContent = person.name;
+
+        const role = document.createElement("div");
+        role.className = "staff-role";
+        role.textContent = person.role;
+
+        const category = document.createElement("span");
+        category.className = "staff-category";
+        category.textContent = person.category;
+
+        const email = document.createElement("a");
+        email.className = "staff-email";
+        email.href = "mailto:" + person.email;
+        email.textContent = person.email;
+
+        card.append(name, role, category, email);
+        grid.appendChild(card);
+    });
+}
+
+document.getElementById("staffSearch").addEventListener("input", renderStaff);
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderStaff();
+    });
+});
+
+async function loadStaff() {
+    try {
+        const response = await fetch("/api/teachers");
+
+        if (!response.ok) {
+            throw new Error("Unable to load staff");
+        }
+
+        const data = await response.json();
+
+        if (Array.isArray(data) && data.length > 0) {
+            staff = data;
+        } else if (Array.isArray(data.teachers)) {
+            staff = data.teachers;
+        }
+    } catch (error) {
+        console.warn("Using default staff list:", error.message);
+    }
+
+    renderStaff();
+}
+
+renderStaff();
+loadStaff();
+
+function openModal(id) {
+    document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".modal").forEach(modal => {
+            modal.classList.remove("show");
+        });
+    }
+});
+
+function showStatus(elementId, message, type) {
+    const element = document.getElementById(elementId);
+    element.textContent = message;
+    element.className = "status-message show " + type;
+}
+
+document.getElementById("submitForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = document.getElementById("submitButton");
+    const form = event.target;
+
+    const submission = {
+        name: form.elements.name.value.trim(),
+        role: form.elements.role.value.trim(),
+        category: form.elements.category.value,
+        email: form.elements.email.value.trim()
+    };
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const response = await fetch("/api/teachers/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(submission)
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.message || "Submission failed.");
+        }
+
+        showStatus("submitStatus", "Your submission has been sent for review. Thank you!", "success");
+        form.reset();
+    } catch (error) {
+        showStatus("submitStatus", error.message || "Something went wrong. Please try again.", "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Submit for Review";
+    }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = document.getElementById("loginButton");
+    const password = document.getElementById("adminPassword").value;
+
+    button.disabled = true;
+    button.textContent = "Logging in...";
+
+    try {
+        const response = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ password })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.message || "Incorrect password.");
+        }
+
+        adminToken = data.token || data.adminToken;
+
+        if (!adminToken) {
+            throw new Error("The server did not return an admin token.");
+        }
+
+        sessionStorage.setItem("wca_admin_token", adminToken);
+        document.getElementById("adminNav").style.display = "inline-block";
+
+        closeModal("loginModal");
+        document.getElementById("loginForm").reset();
+
+        showPage("admin");
+    } catch (error) {
+        showStatus("loginStatus", error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Log In";
+    }
+});
+
+async function loadPending() {
+    const list = document.getElementById("pendingList");
+
+    if (!adminToken) {
+        list.textContent = "Please log in to view submissions.";
+        return;
+    }
+
+    list.textContent = "Loading submissions...";
+
+    try {
+        const response = await fetch("/api/admin/pending", {
+            headers: {
+                "Authorization": "Bearer " + adminToken
+            }
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            throw new Error("Your admin session has expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load submissions.");
+        }
+
+        const data = await response.json();
+        const submissions = Array.isArray(data) ? data : data.pending || [];
+
+        list.replaceChildren();
+
+        if (submissions.length === 0) {
+            const empty = document.createElement("p");
+            empty.style.color = "#777";
+            empty.style.fontSize = "13px";
+            empty.textContent = "There are no pending submissions.";
+            list.appendChild(empty);
+            return;
+        }
+
+        submissions.forEach(item => {
+            const wrapper = document.createElement("div");
+            wrapper.className = "admin-item";
+
+            const heading = document.createElement("h3");
+            heading.textContent = item.name || "Unnamed submission";
+
+            const role = document.createElement("p");
+            role.textContent = item.role || "";
+
+            const category = document.createElement("p");
+            category.textContent = "Category: " + (item.category || "Not provided");
+
+            const email = document.createElement("p");
+            email.textContent = "Email: " + (item.email || "Not provided");
+
+            const actions = document.createElement("div");
+            actions.className = "admin-actions";
+
+            const approve = document.createElement("button");
+            approve.className = "btn btn-small approve-btn";
+            approve.textContent = "Approve";
+            approve.addEventListener("click", () => reviewSubmission(item.id, "approve"));
+
+            const reject = document.createElement("button");
+            reject.className = "btn btn-small reject-btn";
+            reject.textContent = "Reject";
+            reject.addEventListener("click", () => reviewSubmission(item.id, "reject"));
+
+            actions.append(approve, reject);
+            wrapper.append(heading, role, category, email, actions);
+            list.appendChild(wrapper);
+        });
+    } catch (error) {
+        list.textContent = error.message;
+
+        if (error.message.includes("session")) {
+            adminLogout(false);
+        }
+    }
+}
+
+async function reviewSubmission(id, action) {
+    if (!adminToken) return;
+
+    const endpoint = action === "approve"
+        ? `/api/admin/approve/${encodeURIComponent(id)}`
+        : `/api/admin/reject/${encodeURIComponent(id)}`;
+
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + adminToken
+            }
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to process submission.");
+        }
+
+        await loadPending();
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function adminLogout(sendRequest = true) {
+    if (sendRequest && adminToken) {
+        try {
+            await fetch("/api/admin/logout", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + adminToken
+                }
+            });
+        } catch (error) {
+            console.warn("Logout request failed:", error);
+        }
+    }
+
+    adminToken = null;
+    sessionStorage.removeItem("wca_admin_token");
+    document.getElementById("adminNav").style.display = "none";
+    showPage("home");
+}
+
+if (adminToken) {
+    document.getElementById("adminNav").style.display = "inline-block";
+}
+
+document.addEventListener("keydown", event => {
+    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "a") {
+        event.preventDefault();
+
+        if (adminToken) {
+            showPage("admin");
+        } else {
+            openModal("loginModal");
+        }
+    }
+});
+
+function shadeColor(hex, percent) {
+    const number = parseInt(hex.slice(1), 16);
+
+    let r = (number >> 16) & 255;
+    let g = (number >> 8) & 255;
+    let b = number & 255;
+
+    const change = Math.round(255 * percent / 100);
+
+    r = Math.max(0, Math.min(255, r + change));
+    g = Math.max(0, Math.min(255, g + change));
+    b = Math.max(0, Math.min(255, b + change));
+
+    return "#" + [r, g, b]
+        .map(value => value.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+function loadSiteSettings() {
+    try {
+        const saved = localStorage.getItem("wca_site_settings");
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+
+            siteSettings = {
+                animations: typeof parsed.animations === "boolean"
+                    ? parsed.animations
+                    : defaultSettings.animations,
+
+                accent: /^#[0-9a-fA-F]{6}$/.test(parsed.accent)
+                    ? parsed.accent
+                    : defaultSettings.accent
+            };
+        }
+    } catch {
+        siteSettings = { ...defaultSettings };
+    }
+
+    applySiteSettings();
+}
+
+function saveSiteSettings() {
+    try {
+        localStorage.setItem("wca_site_settings", JSON.stringify(siteSettings));
+    } catch (error) {
+        console.warn("Unable to save site settings:", error);
+    }
+
+    applySiteSettings();
+}
+
+function applySiteSettings() {
+    document.documentElement.style.setProperty("--red", siteSettings.accent);
+    document.documentElement.style.setProperty("--red-dark", shadeColor(siteSettings.accent, -20));
+
+    document.body.classList.toggle("animations-off", !siteSettings.animations);
+
+    document.getElementById("animationToggle").checked = siteSettings.animations;
+    document.getElementById("customColor").value = siteSettings.accent;
+
+    document.querySelectorAll(".color-choice").forEach(button => {
+        button.classList.toggle(
+            "selected",
+            button.dataset.color.toLowerCase() === siteSettings.accent.toLowerCase()
+        );
+    });
+}
+
+document.getElementById("animationToggle").addEventListener("change", event => {
+    siteSettings.animations = event.target.checked;
+    saveSiteSettings();
+});
+
+document.querySelectorAll(".color-choice").forEach(button => {
+    button.addEventListener("click", () => {
+        siteSettings.accent = button.dataset.color;
+        saveSiteSettings();
+    });
+});
+
+document.getElementById("customColor").addEventListener("input", event => {
+    siteSettings.accent = event.target.value;
+    saveSiteSettings();
+});
+
+document.getElementById("resetSettings").addEventListener("click", () => {
+    siteSettings = { ...defaultSettings };
+    saveSiteSettings();
+});
+
+loadSiteSettings();
+</script>
+
 </body>
 </html>
